@@ -1,0 +1,30 @@
+@startuml
+!NEW_C4_STYLE=1
+!theme C4_trettstadt
+!include <C4/C4_Deployment>
+hide stereotype
+
+Person(user, "Benutzer")
+System_Ext(grafana, "Grafana Cloud")
+Deployment_Node(datacenter, "Rechenzentrum in D") {
+  Deployment_Node(cloudserver, "Cloud-Server") {
+    Deployment_Node(kubernetes, "Kubernetes") {
+      Container(microservice, "Spring Boot service")
+      Container(ingresscontroller, "Ingress Controller")
+      Container(keycloak, "Keycloak OIDC provider")
+      Container(certmanager, "Cert Manager")
+      ContainerDb(postgresql, "PostgreSQL")
+    }
+  }
+  Deployment_Node(postgresvolume, "Postgres Persistent Volume")
+}
+
+Rel_R(user, ingresscontroller, "HTTPS")
+Rel(ingresscontroller, certmanager, "get TLS certificate")
+Rel(ingresscontroller, microservice, "HTTP")
+Rel(microservice, postgresql, "SQL")
+Rel(ingresscontroller, keycloak, "HTTP")
+Rel(keycloak, postgresql, "SQL")
+Rel(microservice, grafana, "Metrics, Traces")
+Rel_R(postgresql, postgresvolume, "Storage")
+@enduml
