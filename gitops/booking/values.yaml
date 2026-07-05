@@ -13,7 +13,7 @@ image:
   # This sets the pull policy for images.
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "824127f49d1f04780d30c073728a7b6ba06396a9"
+  tag: "6e30b58661d7820567b829b5d0fcad88a4a97167"
 
 # This is for the secrets for pulling an image from a private repository more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-repository/
 imagePullSecrets: []
